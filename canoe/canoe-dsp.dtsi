@@ -12,6 +12,8 @@
 		qcom,dsp-iova-format = <1>;
 		instance-id = <0>;
 		dsp-type = <2>;
+		qcom,rootheap-buffer-size = <0x140000>;
+		qcom,rootheap-buffer-count = <3>;
 
 		compute-cb@1 {
 			compatible = "qcom,fastrpc-compute-cb";
@@ -99,6 +101,8 @@
 		qcom,dsp-iova-format = <1>;
 		instance-id = <0>;
 		dsp-type = <1>;
+		qcom,rootheap-buffer-size = <0x140000>;
+		qcom,rootheap-buffer-count = <3>;
 
 		compute-cb@1 {
 			compatible = "qcom,fastrpc-compute-cb";

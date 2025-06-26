@@ -51,6 +51,7 @@
 		dma-coherent;
 		qcom,iova-best-fit;
 		qcom,iova-max-align-shift = <9>; /* Set MAX alignment to 2 MB*/
+		qcom,nsessions = <32>;
 		pd-type = <10>;	/* EXT_MAP_PD_TYPE */
 		alloc-size-range = /bits/ 64 <0x0 0x3FFFFFFFF>;
 		qcom,dsp-iova-format = <1>;

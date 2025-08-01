@@ -11,6 +11,10 @@
 		iommu-addresses = <&fastrpc_compute_cb3 0x0 0x0 0x3 0xFFFFFFFF>;
 	};
 
+	/* IOMMU Config */
+	#address-cells = <2>;
+	#size-cells = <2>;
+
 	fastrpc_compute_cb1: compute-cb@11 {
 		compatible = "qcom,fastrpc-compute-cb";
 		reg = <14>;

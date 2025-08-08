@@ -56,7 +56,8 @@
 			qcom,iommu-faults = "stall-disable", "HUPCF";
 			dma-coherent;
 			qcom,iova-best-fit;
-			pd-type = <5>;	/* OIS_STATICPD */
+			qcom,iova-max-align-shift = <9>; /* Set MAX alignment to 2 MB*/
+			pd-type = <7>;	/* USERPD */
 		};
 
 		compute-cb@5 {
@@ -147,8 +148,7 @@
 			dma-coherent;
 			qcom,iova-best-fit;
 			qcom,iova-max-align-shift = <9>; /* Set MAX alignment to 2 MB*/
-			pd-type = <9>;	/* USER_UNSIGNEDPD_POOL */
-			alloc-size-range = /bits/ 64 <0x4000000 0x3FFFFFFFF>;
+			pd-type = <7>;	/* USERPD */
 		};
 
 		compute-cb@7 {
@@ -159,8 +159,7 @@
 			dma-coherent;
 			qcom,iova-best-fit;
 			qcom,iova-max-align-shift = <9>; /* Set MAX alignment to 2 MB*/
-			pd-type = <9>;	/* USER_UNSIGNEDPD_POOL */
-			alloc-size-range = /bits/ 64 <0x1000000 0x3FFFFFFFF>;
+			pd-type = <7>;	/* USERPD */
 		};
 
 		compute-cb@8 {
@@ -171,8 +170,7 @@
 			dma-coherent;
 			qcom,iova-best-fit;
 			qcom,iova-max-align-shift = <9>; /* Set MAX alignment to 2 MB*/
-			pd-type = <9>;	/* USER_UNSIGNEDPD_POOL */
-			alloc-size-range = /bits/ 64 <0x0 0x3FFFFFFFF>;
+			pd-type = <7>;	/* USERPD */
 		};
 
 		compute-cb@9 {
@@ -196,8 +194,7 @@
 			dma-coherent;
 			qcom,iova-best-fit;
 			qcom,iova-max-align-shift = <9>; /* Set MAX alignment to 2 MB*/
-			pd-type = <9>;	/* USER_UNSIGNEDPD_POOL */
-			alloc-size-range = /bits/ 64 <0x0 0x3FFFFFFFF>;
+			pd-type = <7>;	/* USERPD */
 		};
 
 		compute-cb@11 {
@@ -208,8 +205,7 @@
 			dma-coherent;
 			qcom,iova-best-fit;
 			qcom,iova-max-align-shift = <9>; /* Set MAX alignment to 2 MB*/
-			pd-type = <9>;	/* USER_UNSIGNEDPD_POOL */
-			alloc-size-range = /bits/ 64 <0x0 0x3FFFFFFFF>;
+			pd-type = <7>;	/* USERPD */
 		};
 
 		compute-cb@12 {
@@ -220,8 +216,7 @@
 			dma-coherent;
 			qcom,iova-best-fit;
 			qcom,iova-max-align-shift = <9>; /* Set MAX alignment to 2 MB*/
-			pd-type = <10>;	/* EXT_MAP_PD_TYPE */
-			alloc-size-range = /bits/ 64 <0x0 0x3FFFFFFFF>;
+			pd-type = <7>;	/* USERPD */
 		};
 
 		compute-cb@13 {
@@ -232,8 +227,7 @@
 			dma-coherent;
 			qcom,iova-best-fit;
 			qcom,iova-max-align-shift = <9>; /* Set MAX alignment to 2 MB*/
-			pd-type = <10>;	/* EXT_MAP_PD_TYPE */
-			alloc-size-range = /bits/ 64 <0x0 0x3FFFFFFFF>;
+			pd-type = <7>;	/* USERPD */
 		};
 	};
 };

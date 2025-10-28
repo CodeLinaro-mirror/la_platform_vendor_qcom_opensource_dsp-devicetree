@@ -11,5 +11,5 @@
 / {
 	model = "Qualcomm Technologies, Inc. Art v1 SoC";
 	compatible = "qcom,art";
-	qcom,board-id = <0 0>;
+	qcom,msm-id = <707 0x10000>, <707 0x20000>, <708 0x10000>, <708 0x20000>;
 };

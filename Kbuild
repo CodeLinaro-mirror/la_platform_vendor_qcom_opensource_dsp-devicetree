@@ -47,6 +47,14 @@ dtbo-y += canoe/canoe-dsp_v2.dtbo
 endif
 endif
 
+ifeq ($(CONFIG_ARCH_ART), y)
+ifeq ($(CONFIG_ARCH_QTI_VM), y)
+dtbo-y += art/art-dsp-trustedvm.dtbo
+else
+dtbo-y += art/art-dsp.dtbo
+endif
+endif
+
 ifeq ($(CONFIG_ARCH_ALOR), y)
 dtbo-y += alor/alor-dsp.dtbo
 endif

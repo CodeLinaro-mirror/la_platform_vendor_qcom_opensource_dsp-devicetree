@@ -59,6 +59,17 @@ ifeq ($(CONFIG_ARCH_ALOR), y)
 dtbo-y += alor/alor-dsp.dtbo
 endif
 
+ifeq ($(CONFIG_ARCH_SERAPH), y)
+#Compile opensource dt for seraph only if kernel 6.6+
+ifeq ($(shell [ $(VERSION) -ge 6 ] && [ $(PATCHLEVEL) -ge 6 ] && echo true), true)
+ifeq ($(CONFIG_ARCH_QTI_VM), y)
+dtbo-y += seraph/seraph-dsp-trustedvm.dtbo
+else
+dtbo-y += seraph/seraph-dsp.dtbo
+endif
+endif
+endif
+
 always-y	:= $(dtb-y) $(dtbo-y)
 subdir-y	:= $(dts-dirs)
 clean-files	:= *.dtb *.dtbo

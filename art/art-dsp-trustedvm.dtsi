@@ -74,5 +74,5 @@
 };
 
 &non_devices_common {
-	required-subnodes-dsp = <&qrtr_genpool &fastrpc_compute_cb2>;
+	required-subnodes-dsp = <&qrtr_genpool &fastrpc_compute_cb2 &fastrpc_compute_cb3>;
 };

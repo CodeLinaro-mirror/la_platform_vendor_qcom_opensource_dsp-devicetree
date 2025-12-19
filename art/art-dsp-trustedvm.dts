@@ -11,5 +11,6 @@
 / {
 	model = "Qualcomm Technologies, Inc. Art - TrustedVM";
 	compatible = "qcom,art";
-	qcom,msm-id = <707 0x10000>, <707 0x20000>, <708 0x10000>, <708 0x20000>;
+	qcom,msm-id = <707 0x10000>, <707 0x20000>, <708 0x10000>, <708 0x20000>,
+					<755 0x10000>, <760 0x10000>;
 };

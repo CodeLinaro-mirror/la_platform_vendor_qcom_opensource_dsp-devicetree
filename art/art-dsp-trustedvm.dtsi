@@ -17,7 +17,7 @@
 
 	fastrpc_compute_cb1: compute-cb@11 {
 		compatible = "qcom,fastrpc-compute-cb";
-		reg = <14>;
+		reg = <11>;
 		iommus = <&apps_smmu 0x080B 0x0000>;
 		memory-region = <&fastrpc_gen_pool_region>;
 		qcom,iommu-faults = "stall-disable", "HUPCF";
@@ -32,9 +32,9 @@
 		ubs = <34>;
 	};
 
-	fastrpc_compute_cb2: compute-cb@12 {
+	fastrpc_compute_cb2: compute-cb@13 {
 		compatible = "qcom,fastrpc-compute-cb";
-		reg = <11>;
+		reg = <13>;
 		iommus = <&apps_smmu 0x080D 0x0000>;
 		qcom,iommu-faults = "stall-disable", "HUPCF";
 		dma-coherent;
@@ -46,9 +46,9 @@
 		ubs = <34>;
 	};
 
-	fastrpc_compute_cb3: compute-cb@13 {
+	fastrpc_compute_cb3: compute-cb@14 {
 		compatible = "qcom,fastrpc-compute-cb";
-		reg = <13>;
+		reg = <14>;
 		iommus = <&apps_smmu 0x080E 0x0000>;
 		memory-region = <&fastrpc_far_region>;
 		qcom,iommu-faults = "stall-disable", "HUPCF";
@@ -74,5 +74,5 @@
 };
 
 &non_devices_common {
-	required-subnodes-dsp = <&qrtr_genpool &fastrpc_compute_cb2 &fastrpc_compute_cb3>;
+	required-subnodes-dsp = <&qrtr_genpool &fastrpc_compute_cb1 &fastrpc_compute_cb2 &fastrpc_compute_cb3>;
 };

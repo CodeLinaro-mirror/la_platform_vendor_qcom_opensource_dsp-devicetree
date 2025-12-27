@@ -30,6 +30,7 @@
 		alloc-size-range = /bits/ 64 <0x4000000 0x3FFFFFFFF>;
 		qcom,dsp-iova-format = <1>;
 		ubs = <34>;
+		label = "cdsp";
 	};
 
 	fastrpc_compute_cb2: compute-cb@13 {
@@ -44,6 +45,7 @@
 		alloc-size-range = /bits/ 64 <0x0 0x3FFFFFFFF>;
 		qcom,dsp-iova-format = <1>;
 		ubs = <34>;
+		label = "cdsp";
 	};
 
 	fastrpc_compute_cb3: compute-cb@14 {
@@ -60,6 +62,22 @@
 		alloc-size-range = /bits/ 64 <0x0 0x3FFFFFFFF>;
 		qcom,dsp-iova-format = <1>;
 		ubs = <40>;
+		label = "cdsp";
+	};
+
+	fastrpc_compute_cb4: compute-cb@10 {
+		compatible = "qcom,fastrpc-compute-cb";
+		reg = <10>;
+		iommus = <&apps_smmu 0x0C0A 0x0000>;
+		qcom,iommu-faults = "stall-disable", "HUPCF";
+		dma-coherent;
+		qcom,iova-best-fit;
+		qcom,iova-max-align-shift = <9>; /* Set MAX alignment to 2 MB*/
+		pd-type = <11>;	/* ASC_STATICPD */
+		alloc-size-range = /bits/ 64 <0x0 0x3FFFFFFFF>;
+		qcom,dsp-iova-format = <1>;
+		ubs = <34>;
+		label = "adsp";
 	};
 
 	qrtr_genpool: qrtr-genpool {
@@ -74,5 +92,5 @@
 };
 
 &non_devices_common {
-	required-subnodes-dsp = <&qrtr_genpool &fastrpc_compute_cb1 &fastrpc_compute_cb2 &fastrpc_compute_cb3>;
+	required-subnodes-dsp = <&qrtr_genpool &fastrpc_compute_cb1 &fastrpc_compute_cb2 &fastrpc_compute_cb3 &fastrpc_compute_cb4>;
 };

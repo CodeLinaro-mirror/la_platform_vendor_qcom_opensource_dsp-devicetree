@@ -68,12 +68,12 @@
 	fastrpc_compute_cb4: compute-cb@10 {
 		compatible = "qcom,fastrpc-compute-cb";
 		reg = <10>;
-		iommus = <&apps_smmu 0x0C0A 0x0000>;
+		iommus = <&apps_smmu 0x0C0A 0x0080>;
 		qcom,iommu-faults = "stall-disable", "HUPCF";
 		dma-coherent;
 		qcom,iova-best-fit;
 		qcom,iova-max-align-shift = <9>; /* Set MAX alignment to 2 MB*/
-		pd-type = <11>;	/* ASC_STATICPD */
+		pd-type = <1>;	/* ROOT_PD */
 		alloc-size-range = /bits/ 64 <0x0 0x3FFFFFFFF>;
 		qcom,dsp-iova-format = <1>;
 		ubs = <34>;

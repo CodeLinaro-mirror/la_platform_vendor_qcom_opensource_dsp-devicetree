@@ -8,10 +8,14 @@
 		compatible = "qcom,fastrpc";
 		qcom,glink-channels = "fastrpcglink-apps-dsp";
 		qcom,intents = <0x64 64>;
-		label = "adsp";
+		qcom,ch-sched-rt;
+		qcom,cb-irq;
+		label = "lpass";
 		memory-region = <&adsp_mem_heap>;
 		qcom,vmids = <22 37>;
 		qcom,dsp-iova-format = <1>;
+		instance-id = <0>;
+		dsp-type = <2>;
 
 		compute-cb@1 {
 			compatible = "qcom,fastrpc-compute-cb";
@@ -32,7 +36,6 @@
 				 <&apps_smmu 0x1084 0x0080>,
 				 <&apps_smmu 0x1064 0x0020>;
 			qcom,iommu-faults = "stall-disable", "HUPCF";
-			qcom,nsessions = <8>;
 			dma-coherent;
 			qcom,iova-best-fit;
 			pd-type = <2>;	/* AUDIO_STATICPD */
@@ -45,6 +48,7 @@
 				 <&apps_smmu 0x1085 0x0080>,
 				 <&apps_smmu 0x1065 0x0020>;
 			qcom,iommu-faults = "stall-disable", "HUPCF";
+			qcom,nsessions = <8>;
 			dma-coherent;
 			qcom,iova-best-fit;
 			pd-type = <3>;	/* SENSORS_STATICPD */
@@ -95,11 +99,15 @@
 		compatible = "qcom,fastrpc";
 		qcom,glink-channels = "fastrpcglink-apps-dsp";
 		qcom,intents = <0x64 64>;
-		label = "cdsp";
+		qcom,ch-sched-rt;
+		qcom,cb-irq;
+		label = "nsp";
 		qcom,fastrpc-gids = <2908>;
 		qcom,rpc-latency-us = <235>;
 		qcom,single-core-latency-vote;
 		qcom,dsp-iova-format = <1>;
+		instance-id = <0>;
+		dsp-type = <1>;
 
 		compute-cb@1 {
 			compatible = "qcom,fastrpc-compute-cb";

@@ -55,6 +55,10 @@ dtbo-y += art/art-dsp.dtbo
 endif
 endif
 
+ifeq ($(CONFIG_ARCH_PEBBLE), y)
+dtbo-y += pebble/pebble-dsp.dtbo
+endif
+
 ifeq ($(CONFIG_ARCH_ALOR), y)
 dtbo-y += alor/alor-dsp.dtbo
 endif

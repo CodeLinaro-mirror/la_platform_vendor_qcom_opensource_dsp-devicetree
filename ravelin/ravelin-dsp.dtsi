@@ -6,17 +6,18 @@
 	qcom,fastrpc {
 		compatible = "qcom,fastrpc";
 		qcom,glink-channels = "fastrpcglink-apps-dsp";
-		qcom,intents = <0x64 64>;
-		label = "adsp";
+		qcom,intents = <0x181 64>;
+		label = "lpass";
 		memory-region = <&adsp_mem_heap>;
 		qcom,vmids = <22 37>;
+		instance-id = <0>;
+		dsp-type = <2>;
 
 		compute-cb@1 {
 			compatible = "qcom,fastrpc-compute-cb";
 			reg = <3>;
 			label = "adsprpc-smd";
 			iommus = <&apps_smmu 0x1003 0x0>;
-			qcom,iommu-dma-addr-pool = <0x80000000 0x78000000>;
 			qcom,iommu-faults = "stall-disable", "HUPCF";
 			dma-coherent;
 			pd-type = <1>;	/* ROOT_PD */
@@ -27,7 +28,6 @@
 			reg = <4>;
 			label = "adsprpc-smd";
 			iommus = <&apps_smmu 0x1004 0x0>;
-			qcom,iommu-dma-addr-pool = <0x80000000 0x78000000>;
 			qcom,iommu-faults = "stall-disable", "HUPCF";
 			dma-coherent;
 			qcom,nsessions = <4>;
@@ -39,7 +39,6 @@
 			reg = <5>;
 			label = "adsprpc-smd";
 			iommus = <&apps_smmu 0x1005 0x0>;
-			qcom,iommu-dma-addr-pool = <0x80000000 0x78000000>;
 			qcom,iommu-faults = "stall-disable", "HUPCF";
 			dma-coherent;
 			pd-type = <2>;	/* AUDIO_STATICPD */

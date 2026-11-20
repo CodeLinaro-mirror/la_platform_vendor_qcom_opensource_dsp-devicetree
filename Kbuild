@@ -67,6 +67,10 @@ ifeq ($(CONFIG_ARCH_X1E80100), y)
 dtbo-y += x1e80100/x1e80100-dsp.dtbo
 endif
 
+ifeq ($(CONFIG_ARCH_KALAMA), y)
+dtbo-y += kalama/kalama-dsp.dtbo
+endif
+
 ifeq ($(CONFIG_ARCH_SERAPH), y)
 #Compile opensource dt for seraph only if kernel 6.6+
 ifeq ($(shell [ $(VERSION) -ge 6 ] && [ $(PATCHLEVEL) -ge 6 ] && echo true), true)

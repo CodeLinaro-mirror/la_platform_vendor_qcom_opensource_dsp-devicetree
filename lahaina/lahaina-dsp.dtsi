@@ -43,7 +43,6 @@
 			dma-coherent;
 			pd-type = <7>;
 		};
-		
 	};
 };
 
@@ -53,7 +52,6 @@
                 qcom,glink-channels = "fastrpcglink-apps-dsp";
                 qcom,intents = <0x64 64>;
                 label = "sdsp";
-                memory-region = <&sdsp_mem>;
                 qcom,vmids  = <22 37>;
 
                 compute-cb@1 {
@@ -100,7 +98,7 @@
 		label = "cdsp";
 		qcom,fastrpc-gids = <2908>;
 		qcom,rpc-latency-us = <235>;
-        qcom,qos-cores = <0 1 2 3>;
+	        qcom,qos-cores = <0 1 2 3>;
 
 		compute-cb@1 {
 			compatible = "qcom,fastrpc-compute-cb";
@@ -234,7 +232,7 @@
 			qcom,iommu-dma-addr-pool = <0x80000000 0x78000000>;
 			qcom,iommu-faults = "stall-disable", "HUPCF";
 			dma-coherent;
-			pd-type = <9>;
+			pd-type = <7>;
 		};
 
 		compute-cb@12 {
@@ -246,7 +244,7 @@
 			qcom,iommu-dma-addr-pool = <0x80000000 0x78000000>;
 			qcom,iommu-faults = "stall-disable", "HUPCF";
 			dma-coherent;
-			pd-type = <9>;
+			pd-type = <7>;
 		};
 
 		compute-cb@13 {
@@ -258,7 +256,7 @@
 			qcom,iommu-dma-addr-pool = <0x80000000 0x78000000>;
 			qcom,iommu-faults = "stall-disable", "HUPCF";
 			dma-coherent;
-			pd-type = <9>;
+			pd-type = <7>;
 		};
 	};
 };
